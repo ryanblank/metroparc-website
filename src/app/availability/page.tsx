@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/availability" },
   title: "Apartments for Rent in Hialeah FL \u2014 Pricing & Availability",
   description:
-    "View available apartments at Metro Parc Hialeah. Studios from ~$1,976, 1-beds from ~$2,098, 2-beds from ~$2,616. Floor plans, 3D tours & move-in specials.",
+    "View available apartments at Metro Parc Hialeah. Explore current rents, floor plans, video tours, 3D tours and move-in specials.",
 };
 
 export default async function AvailabilityPage() {

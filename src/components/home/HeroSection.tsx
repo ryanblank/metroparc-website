@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useBookTour } from "@/context/BookTourContext";
 
 const HERO_MESSAGES = [
-  { id: "summer", node: <>Summer is coming, so is your new home!</> },
+  { id: "transit", node: <>Luxury Apartments in Hialeah with Direct Access to Metrorail and Tri-Rail</> },
   {
     id: "price",
     node: (
@@ -62,7 +62,7 @@ export default function HeroSection() {
         </h1>
         <p
           key={currentMessage.id}
-          className="mt-5 font-display text-[clamp(1.1rem,2.8vw,1.65rem)] text-clouds min-h-[1.6em] animate-[fadeInUp_0.5s_ease]"
+          className="mt-5 font-display text-[clamp(1.1rem,2.8vw,1.65rem)] text-clouds min-h-[3lh] sm:min-h-[2lh] lg:min-h-[1.6em] animate-[fadeInUp_0.5s_ease]"
         >
           {currentMessage.node}
         </p>

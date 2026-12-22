@@ -19,6 +19,7 @@ const FAQ_ITEMS: FAQItem[] = [
   // General Community
   {
     question: "What floor plan options are available at Metro Parc?",
+    answerLink: { text: "View our availability page", href: "/availability" },
     answer: "Metro Parc offers studio, 1-bedroom, 2-bedroom, and penthouse apartments in Hialeah, FL. Studios start at approximately 470 sq ft, and 2-bedrooms go up to 1,020 sq ft. View our availability page for current pricing.",
     category: "General Community",
   },
@@ -84,7 +85,8 @@ const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: "How much is rent at Metro Parc Hialeah?",
-    answer: "Rent at Metro Parc starts at approximately $1,976 for studios, $2,098 for 1-bedrooms, and $2,616 for 2-bedrooms. Visit our availability page for the most current pricing and move-in specials.",
+    answer: "Explore Hialeah apartments for rent at Metro Parc, including current pricing and move-in specials.",
+    answerLink: { text: "Hialeah apartments for rent", href: "/availability" },
     category: "General Community",
   },
   {

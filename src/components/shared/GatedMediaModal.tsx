@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { GTM_EVENTS } from "@/lib/constants";
-import { rememberAcceptedContact, submitWebsiteForm, getVisitorContact, isListingMediaUnlocked } from "@/lib/dam-ops-client";
+import { rememberAcceptedContact, submitWebsiteForm, getVisitorContact } from "@/lib/dam-ops-client";
 import { formatPhone, isCompletePhone } from "@/lib/format-phone";
 
 type FormType = "floor_plan" | "video_tour" | "3d_tour" | "contact";
@@ -34,9 +34,8 @@ export default function GatedMediaModal({
 }: GatedMediaModalProps) {
   const isInquiry = formType === "contact";
   const [accepted, setAccepted] = useState(false);
-  const [mediaUnlocked] = useState(isListingMediaUnlocked);
-  const showForm = !accepted && (isInquiry || !mediaUnlocked);
-  const showTour = mediaType === "3dtour" && !isInquiry && !showForm;
+  const showForm = isInquiry && !accepted;
+  const showTour = mediaType === "3dtour" && !isInquiry;
   const tourControls = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -90,15 +89,6 @@ export default function GatedMediaModal({
   // with (unit, media type, bedroom/bath/price) without clicking into preferences.
   const buildContextNotes = (): string | undefined => {
     if (!unitName) return undefined;
-    const actionLabel =
-      formType === "floor_plan"
-        ? "Viewed floor plan"
-        : formType === "3d_tour"
-          ? "Viewed 3D tour"
-          : formType === "video_tour"
-            ? "Viewed video tour"
-            : "Inquired";
-
     const detailParts: string[] = [];
     if (unitBedrooms === 0) detailParts.push("Studio");
     else if (unitBedrooms === 1) detailParts.push("1BR");
@@ -109,7 +99,7 @@ export default function GatedMediaModal({
     const unitPart = detailParts.length > 0
       ? `Unit ${unitName} (${detailParts.join(" • ")})`
       : `Unit ${unitName}`;
-    return `${actionLabel} — ${unitPart}`;
+    return `Inquired — ${unitPart}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -211,14 +201,11 @@ export default function GatedMediaModal({
           <div className="p-8">
             <div className="mb-6">
               <p className="font-decorative text-xs text-calm-waves mb-1">
-                {isInquiry ? `Unit ${unitName}` : unitName ? `${unitName} — ${mediaLabel}` : mediaLabel}
+                Unit {unitName}
               </p>
               <h2 className="text-2xl font-semibold text-city-night">
-                {isInquiry ? "Inquire about this unit" : "Enter your info to view"}
+                Inquire about this unit
               </h2>
-              {!isInquiry && <p className="text-sm text-calm-waves-muted mt-2">
-                Get instant access to floor plans, 3D tours, and videos.
-              </p>}
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -293,7 +280,7 @@ export default function GatedMediaModal({
                 disabled={isSubmitting}
                 className="w-full bg-deep-ocean text-clouds py-3 rounded-md font-decorative text-sm uppercase tracking-[0.1em] cursor-pointer transition-all duration-300 hover:bg-deep-ocean-hover disabled:opacity-60 disabled:cursor-not-allowed border-none"
               >
-                {isSubmitting ? "Submitting..." : isInquiry ? "Send inquiry" : `View ${mediaLabel}`}
+                {isSubmitting ? "Submitting..." : "Send inquiry"}
               </button>
             </form>
           </div>

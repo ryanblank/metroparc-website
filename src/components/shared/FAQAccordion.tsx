@@ -56,6 +56,8 @@ export default function FAQAccordion({ items, className = "" }: FAQAccordionProp
             {categoryItems.map((item) => {
               const idx = globalIndex++;
               const isOpen = openIndex === idx;
+              const link = item.answerLink;
+              const linkStart = link ? item.answer.indexOf(link.text) : -1;
 
               return (
                 <div key={idx} id={item.id} className="border-b border-calm-waves-lighter scroll-mt-32">
@@ -81,7 +83,15 @@ export default function FAQAccordion({ items, className = "" }: FAQAccordionProp
                     }`}
                   >
                     <p className="text-calm-waves-muted text-sm leading-relaxed">
-                      {item.answer}
+                      {link && linkStart >= 0 ? (
+                        <>
+                          {item.answer.slice(0, linkStart)}
+                          <a href={link.href} className="underline" tabIndex={isOpen ? 0 : -1}>
+                            {link.text}
+                          </a>
+                          {item.answer.slice(linkStart + link.text.length)}
+                        </>
+                      ) : item.answer}
                     </p>
                   </div>
                 </div>

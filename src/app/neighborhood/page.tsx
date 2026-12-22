@@ -39,7 +39,13 @@ const COMMUTE_DESTINATIONS = [
     place: "Brickell",
     time: "25 min",
     via: "Metrorail",
-    desc: "Miami's financial district. Avg studio $2,373/mo there. Metro Parc studios from $1,976.",
+    desc: (
+      <>
+        Miami&apos;s financial district.{" "}
+        <Link href="/availability" className="underline text-clouds">View current apartment pricing</Link>{" "}
+        at Metro Parc.
+      </>
+    ),
   },
   {
     place: "Miami Airport",
@@ -309,13 +315,15 @@ export default function NeighborhoodPage() {
         </div>
         <div className="relative z-10 max-w-[800px] mx-auto">
           <p className="font-decorative text-[0.875rem] tracking-[0.15em] text-city-night/60 uppercase mb-4">
-            The Math Is Simple
+            Direct Metrorail Access
           </p>
           <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-city-night mb-6 leading-[1.2]">
             Brickell Commute. Hialeah Rent.
           </h2>
           <p className="text-city-night/70 leading-[1.8] max-w-[600px] mx-auto mb-8">
-            Brickell studios average $2,373/mo. One-bedrooms average $3,201/mo. Metro Parc studios start at $1,976 — with a 25-minute Metrorail ride to the same office. That&apos;s up to $1,200/mo back in your pocket.
+            Take Metrorail from Hialeah to Brickell in 25 minutes.{" "}
+            <Link href="/availability" className="underline">Check current rents and availability</Link>{" "}
+            at Metro Parc.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link

@@ -98,6 +98,7 @@ export interface FAQItem {
   id?: string;
   question: string;
   answer: string;
+  answerLink?: { text: string; href: string };
   category?: string;
 }
 

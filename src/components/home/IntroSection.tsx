@@ -27,13 +27,12 @@ export default function IntroSection() {
         Studio, 1 &amp; 2-Bedroom Apartments for Rent
       </h2>
 
-      {/* Punchy sentence */}
       <p
         className={`text-[1.0625rem] text-city-night-light leading-[1.8] mb-6 max-w-4xl mx-auto transition-all duration-600 delay-100 ${
           inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
         }`}
       >
-        Metro Parc places you at the pulse of Hialeah&apos;s vibrant energy, offering a lifestyle that&apos;s as connected as it is convenient. Dining, culture, and transportation at your doorstep.
+        Discover Luxury Apartments in Hialeah with Direct Access to Metrorail and Tri-Rail. Metro Parc offers modern studio, one-, and two-bedroom apartments featuring premium finishes, resort-style amenities, and a connected lifestyle just minutes from Downtown Miami, Brickell, and Miami International Airport.
       </p>
 
     </section>
