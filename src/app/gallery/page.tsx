@@ -2,7 +2,7 @@ import Gallery from "./Gallery";
 
 export const metadata = {
   title: "Picture Yourself at Metro Parc | Photo Gallery",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/gallery" },
 };
 
 export default function GalleryPage() {

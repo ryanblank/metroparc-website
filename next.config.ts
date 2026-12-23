@@ -27,13 +27,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/gallery",
-        destination: "/residences",
-        permanent: true,
-      },
-      {
-        source: "/gallery/:path*",
-        destination: "/residences",
+        source: "/preview/metro-parc-gallery",
+        destination: "/gallery",
         permanent: true,
       },
       {
