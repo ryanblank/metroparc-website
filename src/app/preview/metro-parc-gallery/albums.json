@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Your Community",
+    "key": "community",
+    "photos": [
+      {
+        "src": "/images/gallery/community-1.webp",
+        "width": 1024,
+        "height": 467,
+        "alt": "Swimmer crossing the blue pool, seen from above"
+      },
+      {
+        "src": "/images/gallery/community-2.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Pool courtyard lined with orange loungers"
+      },
+      {
+        "src": "/images/gallery/community-3.webp",
+        "width": 1024,
+        "height": 576,
+        "alt": "Pool facing the shaded terrace"
+      },
+      {
+        "src": "/images/gallery/community-4.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Shaded poolside cabanas with cushioned seating"
+      },
+      {
+        "src": "/images/gallery/community-5.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Resident at the outdoor grill"
+      },
+      {
+        "src": "/images/gallery/community-6.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Billiards table in the game room"
+      },
+      {
+        "src": "/images/gallery/community-7.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Communal lounge with turquoise sofas"
+      },
+      {
+        "src": "/images/gallery/community-8.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Treadmills overlooking the courtyard"
+      },
+      {
+        "src": "/images/gallery/community-9.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Strength and cycling equipment in the fitness room"
+      },
+      {
+        "src": "/images/gallery/community-10.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Lobby with a turquoise wall mural"
+      }
+    ]
+  },
+  {
+    "title": "Your Home",
+    "key": "home",
+    "photos": [
+      {
+        "src": "/images/gallery/home-1.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Dining table beside a wood-finished kitchen"
+      },
+      {
+        "src": "/images/gallery/home-2.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Green dining chairs beside the corner windows"
+      },
+      {
+        "src": "/images/gallery/home-3.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Bedroom with an olive accent wall"
+      },
+      {
+        "src": "/images/gallery/home-4.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Bed facing a floor-to-ceiling window"
+      },
+      {
+        "src": "/images/gallery/home-5.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Dark vanity and glass shower enclosure"
+      },
+      {
+        "src": "/images/gallery/home-6.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Entry hallway opening onto the dining area"
+      },
+      {
+        "src": "/images/gallery/home-7.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Open living and dining area"
+      },
+      {
+        "src": "/images/gallery/home-8.webp",
+        "width": 1024,
+        "height": 682,
+        "alt": "Set dining table alongside the kitchen"
+      },
+      {
+        "src": "/images/gallery/home-9.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Sofa and armchair in the living room"
+      },
+      {
+        "src": "/images/gallery/home-10.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "View from the television wall toward the kitchen"
+      },
+      {
+        "src": "/images/gallery/home-11.webp",
+        "width": 1024,
+        "height": 683,
+        "alt": "Bedroom with a city view"
+      },
+      {
+        "src": "/images/gallery/home-12.webp",
+        "width": 1800,
+        "height": 1202,
+        "alt": "Bathroom vanity and walk-in shower"
+      }
+    ]
+  }
+]
