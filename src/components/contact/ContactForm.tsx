@@ -5,6 +5,7 @@ import { GTM_EVENTS, BEDROOM_OPTIONS, PRICE_RANGE_OPTIONS } from "@/lib/constant
 import { rememberAcceptedContact, submitWebsiteForm } from "@/lib/dam-ops-client";
 import { formatPhone, isCompletePhone } from "@/lib/format-phone";
 import ContactChallenge from "./ContactChallenge";
+import { readContactPreferences } from "@/lib/contact-preferences";
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -35,6 +36,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const preferences = readContactPreferences(new FormData(e.currentTarget as HTMLFormElement));
 
     if (!formData.firstName || !formData.lastName || !formData.email || !formData.phone) {
       setError("Please fill in all required fields.");
@@ -58,9 +60,7 @@ export default function ContactForm() {
         lastName: formData.lastName,
         email: formData.email,
         phone: formData.phone,
-        bedrooms: formData.bedrooms !== "" ? Number(formData.bedrooms) : undefined,
-        budgetMin: formData.priceRange ? Number(formData.priceRange.split("-")[0]) : undefined,
-        budgetMax: formData.priceRange ? Number(formData.priceRange.split("-")[1]) : undefined,
+        ...preferences,
         message: formData.message,
         formType: "general_inquiry",
         turnstileToken: turnstileToken || undefined,
