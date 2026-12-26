@@ -5,6 +5,9 @@ import { BEDROOM_OPTIONS, PRICE_RANGE_OPTIONS, GTM_EVENTS } from "@/lib/constant
 import { rememberAcceptedContact, submitWebsiteForm, getVisitorContact } from "@/lib/dam-ops-client";
 import { easternSlot, formatTourSlot, slotWallTime } from "@/lib/tour-slot";
 import { formatPhone, isCompletePhone } from "@/lib/format-phone";
+import ContactChallenge from "@/components/contact/ContactChallenge";
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 interface BookTourModalProps {
   isOpen: boolean;
@@ -20,6 +23,8 @@ export default function BookTourModal({ isOpen, onClose }: BookTourModalProps) {
   const [step, setStep] = useState<"form" | "confirmation" | "partial">("form");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const [availableTimes, setAvailableTimes] = useState<TimeSlot[]>([]);
   const [isLoadingTimes, setIsLoadingTimes] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -122,6 +127,10 @@ export default function BookTourModal({ isOpen, onClose }: BookTourModalProps) {
       return;
     }
 
+    if (turnstileSiteKey && !turnstileToken) {
+      setError("Please complete the security verification.");
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -135,6 +144,7 @@ export default function BookTourModal({ isOpen, onClose }: BookTourModalProps) {
         budgetMax: formData.priceRange ? Number(formData.priceRange.split("-")[1]) : undefined,
         bedrooms: formData.bedrooms !== "" ? Number(formData.bedrooms) : undefined,
         notes: formData.message,
+        turnstileToken: turnstileToken || undefined,
       });
       rememberAcceptedContact(formData);
 
@@ -187,6 +197,10 @@ export default function BookTourModal({ isOpen, onClose }: BookTourModalProps) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
+      if (turnstileSiteKey) {
+        setTurnstileToken("");
+        setChallengeAttempt(attempt => attempt + 1);
+      }
     }
   };
 
@@ -421,15 +435,19 @@ export default function BookTourModal({ isOpen, onClose }: BookTourModalProps) {
                 />
               </div>
 
+              {turnstileSiteKey && (
+                <ContactChallenge key={challengeAttempt} siteKey={turnstileSiteKey} action="book_tour" onToken={setTurnstileToken} onError={setError} />
+              )}
+
               {/* Error */}
               {error && (
-                <p className="text-error text-sm">{error}</p>
+                <p role="alert" className="text-error text-sm">{error}</p>
               )}
 
               {/* Submit */}
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || Boolean(turnstileSiteKey && !turnstileToken)}
                 className="w-full bg-deep-ocean text-clouds py-3 rounded-md font-decorative text-sm uppercase tracking-[0.1em] cursor-pointer transition-all duration-300 hover:bg-deep-ocean-hover disabled:opacity-60 disabled:cursor-not-allowed border-none"
               >
                 {isSubmitting ? "Booking..." : "Confirm tour slot"}

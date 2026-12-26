@@ -41,13 +41,16 @@ ambiguous upstream result. Check Funnel before replaying an ambiguous booking.
 
 ## Learn More
 
-### Contact form Turnstile release
+### Contact and tour form Turnstile release
 
-The Contact page's `general_inquiry` submissions require server verification
-when `TURNSTILE_ENABLED=true`. Verification runs before Redis reservations,
-Funnel writes and DAM Ops intake. Invalid, expired, missing or mismatched
-tokens stop the request; verification outages fail closed. Unit inquiries and
-tour bookings retain their existing validation and recording behavior.
+The Contact page's `general_inquiry` and tour form's `book_tour` submissions
+require server verification when `TURNSTILE_ENABLED=true`. Each token must
+match its form's action; a Contact token cannot authorize a booking.
+Verification runs before Redis reservations, Funnel availability/booking calls
+and DAM Ops intake. Invalid, expired, missing or mismatched tokens stop the
+request; verification outages fail closed. Unit inquiries retain their
+existing behavior. Booking confirmation, appointment IDs and follow-up request
+recording retain their existing semantics after successful verification.
 
 Set these together in Vercel's Production environment before building the release:
 
@@ -64,16 +67,21 @@ commit or log the secret or verification tokens. Local `.env.local` values do
 not configure Vercel. Keep Redis enforcement and all existing production
 settings intact.
 
-Run `node tests/contact-turnstile.cjs`, `node tests/website-phone-routes.cjs`,
+Run `node tests/contact-turnstile.cjs`, `node tests/booking-turnstile.cjs`,
+`node tests/website-phone-routes.cjs`,
 TypeScript, lint and the full build before release. The route suites stub all
 outbound services, including successful intake. Test keys may be used with
 `next dev` and an isolated intake destination; production rejects test secrets.
 Keep Funnel disabled and DAM Ops/Redis pointed away from production during QA.
 
 After an approved deployment, open `/contact` on the live hostname and check
-widget completion without submitting a test lead. Inspect the next real
+widget completion without submitting a test lead. Open Book a Tour to check
+its widget without submitting a booking. Inspect the next real
 inquiry for `turnstile_verified`, `funnel_lead_accepted` and `intake_saved`
 with its correlation ID and confirm DAM Ops recorded the inquiry. Review
+the next real tour request for its confirmed/follow-up outcome and Funnel
+appointment ID in DAM Ops, with `funnel_booking_confirmed` or
+`funnel_booking_unverified`/failure logs as applicable. Review
 `turnstile_failed` statuses alongside accepted inquiries to monitor blocking;
 failures alone are not a count of confirmed spam. Do not replay submissions
 or create test leads/bookings to validate the rollout.

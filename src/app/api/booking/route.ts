@@ -4,6 +4,7 @@ import { buildCampaignInfo, buildSourceNote, normalizeFunnelLeadSource } from "@
 import { formatTourSlot, slotWallTime } from "@/lib/tour-slot";
 import { guardForm, websiteRequest } from "@/lib/website-form-guard";
 import { LeadInputError, readWebsiteForm } from "@/lib/website-form-input";
+import { verifyWebsiteChallenge } from "@/lib/turnstile";
 
 function isTimeConflictError(err: unknown): boolean {
   if (!(err instanceof FunnelApiError)) return false;
@@ -24,6 +25,12 @@ export async function POST(request: Request) {
     const form = await readWebsiteForm(request, true);
     const { firstName, lastName, email, phone, start, bedrooms, budgetMin, budgetMax, notes, attribution } = form;
     if (!start) throw new LeadInputError("Select an available tour time.");
+    try {
+      if (await verifyWebsiteChallenge({ ...form, formType: "book_tour" })) context.log("turnstile_verified");
+    } catch (error) {
+      context.log("turnstile_failed", error instanceof LeadInputError ? error.status : undefined);
+      throw error;
+    }
 
     const date = start.slice(0, 10);
     const availability = await getAvailableTimes(date, date);

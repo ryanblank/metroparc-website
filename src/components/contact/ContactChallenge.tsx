@@ -22,8 +22,9 @@ declare global {
   }
 }
 
-export default function ContactChallenge({ siteKey, onToken, onError }: {
+export default function ContactChallenge({ siteKey, action = "general_inquiry", onToken, onError }: {
   siteKey: string;
+  action?: "general_inquiry" | "book_tour";
   onToken: (token: string) => void;
   onError: (message: string) => void;
 }) {
@@ -35,7 +36,7 @@ export default function ContactChallenge({ siteKey, onToken, onError }: {
     if (!ready || !api || !container.current) return;
     const id = api.render(container.current, {
       sitekey: siteKey,
-      action: "general_inquiry",
+      action,
       theme: "light",
       size: "flexible",
       callback: onToken,
@@ -45,8 +46,11 @@ export default function ContactChallenge({ siteKey, onToken, onError }: {
         onError("Security verification could not complete. Please try again.");
       },
     });
-    return () => api.remove(id);
-  }, [ready, siteKey, onToken, onError]);
+    return () => {
+      api.remove(id);
+      onToken("");
+    };
+  }, [ready, siteKey, action, onToken, onError]);
 
   return (
     <div className="mb-4" aria-label="Security verification">

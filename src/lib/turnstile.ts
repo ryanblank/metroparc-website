@@ -6,8 +6,8 @@ const TEST_SECRETS = new Set([
   "3x0000000000000000000000000000000AA",
 ]);
 
-export async function verifyContactChallenge(form: { formType: string; turnstileToken?: string }) {
-  if (form.formType !== "general_inquiry" || process.env.TURNSTILE_ENABLED !== "true") return false;
+export async function verifyWebsiteChallenge(form: { formType: string; turnstileToken?: string }) {
+  if (!["general_inquiry", "book_tour"].includes(form.formType) || process.env.TURNSTILE_ENABLED !== "true") return false;
 
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   const hostnames = (process.env.TURNSTILE_ALLOWED_HOSTNAMES ?? "metroparchialeah.com,www.metroparchialeah.com")
@@ -37,10 +37,10 @@ export async function verifyContactChallenge(form: { formType: string; turnstile
   }
 
   // Official test secrets return example.com and omit action. Production keys
-  // must match this site's hostnames and the Contact form action.
+  // must match this site's hostnames and the submitting form's action.
   const metadataMatches = testSecret
     ? result.hostname === "example.com"
-    : hostnames.includes(result.hostname) && result.action === "general_inquiry";
+    : hostnames.includes(result.hostname) && result.action === form.formType;
   if (!result.success || !metadataMatches) {
     throw new LeadInputError("Verification expired or could not be completed. Please try again.", 403);
   }
