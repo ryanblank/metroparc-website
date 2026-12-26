@@ -147,6 +147,7 @@ export async function readWebsiteForm(request: Request, booking = false) {
     budgetMax,
     start,
     attribution,
+    turnstileToken: optionalString(body.turnstileToken, 2048, "Please complete verification again.")?.trim(),
   };
 }
 

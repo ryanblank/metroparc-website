@@ -4,11 +4,16 @@ import { useState } from "react";
 import { GTM_EVENTS, BEDROOM_OPTIONS, PRICE_RANGE_OPTIONS } from "@/lib/constants";
 import { rememberAcceptedContact, submitWebsiteForm } from "@/lib/dam-ops-client";
 import { formatPhone, isCompletePhone } from "@/lib/format-phone";
+import ContactChallenge from "./ContactChallenge";
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -39,6 +44,10 @@ export default function ContactForm() {
       setError("Please enter a valid 10-digit phone number.");
       return;
     }
+    if (turnstileSiteKey && !turnstileToken) {
+      setError("Please complete the security verification.");
+      return;
+    }
 
     setIsSubmitting(true);
     setError(null);
@@ -54,6 +63,7 @@ export default function ContactForm() {
         budgetMax: formData.priceRange ? Number(formData.priceRange.split("-")[1]) : undefined,
         message: formData.message,
         formType: "general_inquiry",
+        turnstileToken: turnstileToken || undefined,
       });
       rememberAcceptedContact(formData);
 
@@ -93,6 +103,10 @@ export default function ContactForm() {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
+      if (turnstileSiteKey) {
+        setTurnstileToken("");
+        setChallengeAttempt(attempt => attempt + 1);
+      }
     }
   };
 
@@ -238,11 +252,15 @@ export default function ContactForm() {
         />
       </div>
 
-      {error && <p className="text-error text-sm mb-4">{error}</p>}
+      {turnstileSiteKey && (
+        <ContactChallenge key={challengeAttempt} siteKey={turnstileSiteKey} onToken={setTurnstileToken} onError={setError} />
+      )}
+
+      {error && <p role="alert" className="text-error text-sm mb-4">{error}</p>}
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || Boolean(turnstileSiteKey && !turnstileToken)}
         className="w-full bg-deep-ocean text-clouds py-3 rounded-md font-decorative text-sm uppercase tracking-[0.1em] cursor-pointer transition-all duration-300 hover:bg-deep-ocean-hover disabled:opacity-60 disabled:cursor-not-allowed border-none"
       >
         {isSubmitting ? "Submitting..." : "Send Message"}

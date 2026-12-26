@@ -41,6 +41,47 @@ ambiguous upstream result. Check Funnel before replaying an ambiguous booking.
 
 ## Learn More
 
+### Contact form Turnstile release
+
+The Contact page's `general_inquiry` submissions require server verification
+when `TURNSTILE_ENABLED=true`. Verification runs before Redis reservations,
+Funnel writes and DAM Ops intake. Invalid, expired, missing or mismatched
+tokens stop the request; verification outages fail closed. Unit inquiries and
+tour bookings retain their existing validation and recording behavior.
+
+Set these together in Vercel's Production environment before building the release:
+
+```text
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=<Metro Parc widget site key>
+TURNSTILE_SECRET_KEY=<Metro Parc widget secret, server only>
+TURNSTILE_ENABLED=true
+TURNSTILE_ALLOWED_HOSTNAMES=metroparchialeah.com,www.metroparchialeah.com
+```
+
+Use a Managed widget with both hostnames and pre-clearance disabled. The public
+site key is bundled at build time, so changing it requires a rebuild. Never
+commit or log the secret or verification tokens. Local `.env.local` values do
+not configure Vercel. Keep Redis enforcement and all existing production
+settings intact.
+
+Run `node tests/contact-turnstile.cjs`, `node tests/website-phone-routes.cjs`,
+TypeScript, lint and the full build before release. The route suites stub all
+outbound services, including successful intake. Test keys may be used with
+`next dev` and an isolated intake destination; production rejects test secrets.
+Keep Funnel disabled and DAM Ops/Redis pointed away from production during QA.
+
+After an approved deployment, open `/contact` on the live hostname and check
+widget completion without submitting a test lead. Inspect the next real
+inquiry for `turnstile_verified`, `funnel_lead_accepted` and `intake_saved`
+with its correlation ID and confirm DAM Ops recorded the inquiry. Review
+`turnstile_failed` statuses alongside accepted inquiries to monitor blocking;
+failures alone are not a count of confirmed spam. Do not replay submissions
+or create test leads/bookings to validate the rollout.
+
+For rollback, restore the previous approved deployment and its environment
+configuration together. Disabling only server verification while retaining
+the client widget leaves the browser dependent on Turnstile.
+
 To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.

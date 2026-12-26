@@ -3,6 +3,7 @@ import { submitLead, FunnelApiError } from "@/lib/funnel-api";
 import { buildCampaignInfo, buildSourceNote, normalizeFunnelLeadSource } from "@/lib/funnel-lead-source";
 import { guardForm, validateUnit, websiteRequest } from "@/lib/website-form-guard";
 import { LeadInputError, readWebsiteForm } from "@/lib/website-form-input";
+import { verifyContactChallenge } from "@/lib/turnstile";
 
 export async function POST(request: Request) {
   const context = websiteRequest();
@@ -10,6 +11,12 @@ export async function POST(request: Request) {
     const form = await readWebsiteForm(request);
     const { firstName, lastName, email, phone, formType, unitId, bedrooms, budgetMin, budgetMax, notes, attribution } = form;
     context.setAction(formType);
+    try {
+      if (await verifyContactChallenge(form)) context.log("turnstile_verified");
+    } catch (error) {
+      context.log("turnstile_failed", error instanceof LeadInputError ? error.status : undefined);
+      throw error;
+    }
     await validateUnit(unitId);
     const rejection = await guardForm(request, context, form);
     if (rejection) return rejection;
